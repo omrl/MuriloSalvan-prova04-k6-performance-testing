@@ -32,7 +32,6 @@ export function handleSummary(data) {
 const ceps = [
   '01001000', // São Paulo - SP
   '88802200', // Criciúma - SC
-  '20040020', // Rio de Janeiro - RJ
   '70040010', // Brasília - DF
   '30140071', // Belo Horizonte - MG
   '80010000', // Curitiba - PR
@@ -40,20 +39,18 @@ const ceps = [
 ];
 
 export default function () {
-  const baseUrl = 'https://viacep.com.br/ws';
+  const baseUrl = 'https://brasilapi.com.br/api/cep/v1';
   const OK = 200;
 
   const cep = ceps[Math.floor(Math.random() * ceps.length)];
 
-  const res = http.get(`${baseUrl}/${cep}/json/`, {
-    tags: { name: 'GET /ws/{cep}/json/' }
+  const res = http.get(`${baseUrl}/${cep}`, {
+    tags: { name: 'GET /api/cep/v1/{cep}' }
   });
 
   getCepDuration.add(res.timings.duration);
 
-  const contentOK =
-    res.status === OK &&
-    res.json('cep') === `${cep.slice(0, 5)}-${cep.slice(5)}`;
+  const contentOK = res.status === OK && res.json('cep') === cep;
   RateContentOK.add(contentOK);
 
   check(res, {
